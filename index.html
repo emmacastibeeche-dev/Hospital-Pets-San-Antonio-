@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hospital Pets+</title>
+
+<style>
+
+body{
+
+  margin:0;
+
+  font-family:Arial,sans-serif;
+
+  background:#f4f7fb;
+
+  color:#1d3557;
+
+}
+
+/* SPLASH */
+
+.splash-screen{
+
+  position:fixed;
+
+  inset:0;
+
+  background:white;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+  align-items:center;
+
+  z-index:9999;
+
+}
+
+.splash-screen img{
+
+  width:180px;
+
+}
+
+.splash-screen h1{
+
+  margin-top:20px;
+
+  color:#1d4f91;
+
+}
+
+/* HEADER */
+
+header{
+
+  background:#1d4f91;
+
+  color:white;
+
+  padding:20px;
+
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+
+}
+
+.header-content{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:20px;
+
+}
+
+.logo{
+
+  width:80px;
+
+  height:80px;
+
+  border-radius:50%;
+
+}
+
+/* DASHBOARD */
+
+.dashboard{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+  gap:15px;
+
+  padding:20px;
+
+}
+
+.card{
+
+  background:white;
+
+  border-radius:18px;
+
+  padding:20px;
+
+  text-align:center;
+
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+
+}
+
+.card h3{
+
+  color:#1d4f91;
+
+}
+
+.card p{
+
+  font-size:32px;
+
+  font-weight:bold;
+
+  color:#39b54a;
+
+}
+
+/* SEARCH */
+
+.search-box{
+
+  padding:0 20px;
+
+}
+
+.search-box input{
+
+  width:100%;
+
+  padding:14px;
+
+  border:none;
+
+  border-radius:12px;
+
+  background:white;
+
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+
+}
+
+/* FORM */
+
+.form-container,
+
+.table-container{
+
+  margin:20px;
+
+  background:white;
+
+  border-radius:18px;
+
+  padding:20px;
+
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+
+}
+
+form{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+  gap:12px;
+
+}
+
+input,
+
+select,
+
+button{
+
+  padding:12px;
+
+  border:none;
+
+  border-radius:10px;
+
+}
+
+input,
+
+select{
+
+  background:#f0f4f8;
+
+}
+
+button{
+
+  background:#39b54a;
+
+  color:white;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+}
+
+.table-wrapper{
+
+  overflow-x:auto;
+
+}
+
+table{
+
+  width:100%;
+
+  border-collapse:collapse;
+
+}
+
+th,
+
+td{
+
+  padding:12px;
+
+  border-bottom:1px solid #dbe4ec;
+
+  white-space:nowrap;
+
+}
+
+th{
+
+  background:#1d4f91;
+
+  color:white;
+
+}
+
+.action-btn{
+
+  padding:6px 10px;
+
+  margin-right:5px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="splash-screen">
+
+  <img src="icon.png">
+
+  <h1>Hospital Pets+</h1>
+
+</div>
+
+<header>
+
+  <div class="header-content">
+
+    <img src="icon.png" class="logo">
+
+    <div>
+
+      <h1>Hospital Pets+</h1>
+
+      <p>Sistema Veterinario Profesional</p>
+
+    </div>
+
+  </div>
+
+</header>
+
+<section class="dashboard">
+
+  <div class="card">
+
+    <h3>Hospitalizados</h3>
+
+    <p id="hospitalizados">0</p>
+
+  </div>
+
+  <div class="card">
+
+    <h3>Altas</h3>
+
+    <p id="altas">0</p>
+
+  </div>
+
+  <div class="card">
+
+    <h3>Emergencias</h3>
+
+    <p id="emergencias">0</p>
+
+  </div>
+
+  <div class="card">
+
+    <h3>Cirugías</h3>
+
+    <p id="cirugias">0</p>
+
+  </div>
+
+</section>
+
+<section class="search-box">
+
+<input
+
+type="text"
+
+id="searchInput"
+
+placeholder="🔍 Buscar paciente, expediente o médico"
+
+>
+
+</section>
+
+<section class="form-container">
+
+<h2>Nuevo Registro</h2>
+
+<form id="hospitalForm">
+
+<input type="date" id="fecha">
+
+<input type="text" id="nombre"
+
+placeholder="Nombre paciente">
+
+<input type="text" id="expediente"
+
+placeholder="Número expediente">
+
+<select id="especie">
+
+<option>Perro</option>
+
+<option>Gato</option>
+
+<option>Conejo</option>
+
+<option>Ave</option>
+
+<option>Exótico</option>
+
+</select>
+
+<input type="text" id="raza"
+
+placeholder="Raza">
+
+<select id="sexo">
+
+<option>M</option>
+
+<option>H</option>
+
+<option>MC</option>
+
+<option>HC</option>
+
+</select>
+
+<input type="number" id="edad"
+
+placeholder="Edad">
+
+<select id="especialidad">
+
+<option>Emergencia</option>
+
+<option>Cirugía</option>
+
+<option>Neurología</option>
+
+<option>Oncología</option>
+
+<option>Cardiología</option>
+
+<option>Dermatología</option>
+
+</select>
+
+<select id="consulta">
+
+<option>Primera vez</option>
+
+<option>Control</option>
+
+<option>Hospitalización</option>
+
+<option>Emergencia</option>
+
+</select>
+
+<input type="text" id="diagnostico"
+
+placeholder="Diagnóstico">
+
+<input type="text" id="medico"
+
+placeholder="Médico encargado">
+
+<select id="final">
+
+<option>Hospitalizado</option>
+
+<option>Alta</option>
+
+<option>Emergencia</option>
+
+</select>
+
+<button type="submit">
+
+Guardar Registro
+
+</button>
+
+</form>
+
+</section>
+
+<section class="table-container">
+
+<h2>Hospitalizaciones</h2>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Fecha</th>
+
+<th>Paciente</th>
+
+<th>Expediente</th>
+
+<th>Especialidad</th>
+
+<th>Diagnóstico</th>
+
+<th>Médico</th>
+
+<th>Estado</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<script>
+
+const form =
+
+document.getElementById('hospitalForm');
+
+const tableBody =
+
+document.getElementById('tableBody');
+
+const searchInput =
+
+document.getElementById('searchInput');
+
+let registros =
+
+JSON.parse(localStorage.getItem('hospitalPets'))
+
+|| [];
+
+function updateDashboard(){
+
+document.getElementById(
+
+'hospitalizados'
+
+).innerText =
+
+registros.filter(
+
+r => r.final === 'Hospitalizado'
+
+).length;
+
+document.getElementById(
+
+'altas'
+
+).innerText =
+
+registros.filter(
+
+r => r.final === 'Alta'
+
+).length;
+
+document.getElementById(
+
+'emergencias'
+
+).innerText =
+
+registros.filter(
+
+r => r.final === 'Emergencia'
+
+).length;
+
+document.getElementById(
+
+'cirugias'
+
+).innerText =
+
+registros.filter(
+
+r => r.especialidad === 'Cirugía'
+
+).length;
+
+}
+
+function renderTable(data = registros){
+
+tableBody.innerHTML = '';
+
+data.forEach((r)=>{
+
+tableBody.innerHTML += `
+
+<tr>
+
+<td>${r.fecha}</td>
+
+<td>${r.nombre}</td>
+
+<td>${r.expediente}</td>
+
+<td>${r.especialidad}</td>
+
+<td>${r.diagnostico}</td>
+
+<td>${r.medico}</td>
+
+<td>${r.final}</td>
+
+</tr>
+
+`;
+
+});
+
+updateDashboard();
+
+}
+
+function saveData(){
+
+localStorage.setItem(
+
+'hospitalPets',
+
+JSON.stringify(registros)
+
+);
+
+renderTable();
+
+}
+
+form.addEventListener('submit',(e)=>{
+
+e.preventDefault();
+
+registros.push({
+
+fecha:fecha.value,
+
+nombre:nombre.value,
+
+expediente:expediente.value,
+
+especialidad:especialidad.value,
+
+diagnostico:diagnostico.value,
+
+medico:medico.value,
+
+final:final.value
+
+});
+
+saveData();
+
+form.reset();
+
+});
+
+searchInput.addEventListener('input',()=>{
+
+const term =
+
+searchInput.value.toLowerCase();
+
+const filtered =
+
+registros.filter(r =>
+
+r.nombre.toLowerCase().includes(term)
+
+||
+
+r.expediente.toLowerCase().includes(term)
+
+);
+
+renderTable(filtered);
+
+});
+
+window.addEventListener('load',()=>{
+
+setTimeout(()=>{
+
+document.querySelector(
+
+'.splash-screen'
+
+).style.display = 'none';
+
+},2000);
+
+});
+
+renderTable();
+
+</script>
+
+</body>
+
+</html>
